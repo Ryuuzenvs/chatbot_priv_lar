@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    // Tabel untuk profil Waifu/AI
+    Schema::create('bots', function (Blueprint $table) {
+        $table->id();
+        $table->string('name'); // Nama Waifu
+        $table->string('avatar')->nullable();
+        $table->string('type')->default('endpoint'); // endpoint / api
+        $table->string('source_url'); // URL API/Endpoint kamu
+        $table->text('system_prompt')->nullable(); // Modeling sifat waifu
+        $table->timestamps();
+    });
+
+    // Tabel untuk simpan chat
+    Schema::create('messages', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('bot_id')->constrained()->onDelete('cascade');
+        $table->text('message');
+        $table->boolean('is_from_bot')->default(false);
+        $table->timestamps();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('chat_system_tables');
+    }
+};

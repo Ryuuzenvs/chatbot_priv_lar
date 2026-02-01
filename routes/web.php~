@@ -1,0 +1,16 @@
+<?php
+
+use App\Http\Controllers\ChatController;
+use Illuminate\Support\Facades\Route;
+
+// Halaman utama chat (pilih waifu)
+Route::get('/', [ChatController::class, 'index'])->name('chat.index');
+
+// Halaman chat spesifik per waifu
+// routes/web.php
+Route::get('/chat/{bot}', function (App\Models\Bot $bot) {
+    return view('chat.show', compact('bot'));
+});
+
+// Action kirim pesan
+Route::post('/chat/{bot}/send', [ChatController::class, 'send'])->name('chat.send');
