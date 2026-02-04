@@ -8,11 +8,11 @@ class Message extends Model
 {
     //
 protected $fillable = [
-'name',
-'avatar',
-'type',
-'source_url',
-'api_key',
-'system_prompt'
+'bot_id',
+'message',
+'is_from_bot',
 ];
+}
+public function bot() {
+    return $this->belongsTo(Bot::class);
 }

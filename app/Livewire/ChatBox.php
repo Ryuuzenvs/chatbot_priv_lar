@@ -42,7 +42,7 @@ class ChatBox extends Component
         if ($response->successful()) {
             $result = $response->json();
             
-            // Debugging: Jika masih gagal, kita simpan pesan error dari JSON-nya
+
             $botReply = data_get($result, 'data.answer', 'Gagal: Path data.answer tidak ditemukan di JSON');
         } else {
             // Jika status code bukan 200 (misal 404 atau 500)

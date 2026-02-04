@@ -12,4 +12,8 @@ protected $fillable = [
 'message',
 'is_from_bot',
 ];
+public function bot() {
+    return $this->belongsTo(Bot::class);
 }
+}
+

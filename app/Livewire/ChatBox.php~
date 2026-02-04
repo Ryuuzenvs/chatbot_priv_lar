@@ -27,12 +27,17 @@ class ChatBox extends Component
         // Gunakan URL langsung untuk memastikan tidak ada typo di database
         $url = "https://api.gimita.id/api/ai/gpt4";
         
-        $response = Http::withHeaders([
-            'Accept' => 'application/json', // WAJIB: Supaya tidak dikasih halaman HTML
-            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', // Menyamar jadi browser agar tidak diblokir
-        ])->get($url, [
-            'prompt' => $this->newMessage,
-        ]);
+        $fullPrompt = $this->newMessage;
+    if (!empty($this->bot->system_prompt)) {
+        $fullPrompt = "Instructions: " . $this->bot->system_prompt . "\n\nUser: " . $this->newMessage;
+    }
+
+    $response = Http::withHeaders([
+        'Accept' => 'application/json',
+        'User-Agent' => 'Mozilla/5.0...',
+    ])->get($url, [
+        'prompt' => $fullPrompt, // Mengirim prompt yang sudah digabung
+    ]);
 
         if ($response->successful()) {
             $result = $response->json();

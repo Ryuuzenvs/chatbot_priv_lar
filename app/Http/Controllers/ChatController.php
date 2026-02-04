@@ -9,9 +9,21 @@ use Illuminate\Support\Facades\Http;
 
 class ChatController extends Controller
 {
-    public function index() {
-        return view('chat.index', ['bots' => Bot::all()]);
-    }
+    public function index()
+{
+        $bots = Bot::all();
+        $latestMessages = \App\Models\Message::whereIn('id', function($query) {
+        $query->selectRaw('max(id)')
+            ->from('messages')
+            ->groupBy('bot_id');
+    })
+    ->with('bot') // Pastikan ada relasi 'bot' di model Message
+    ->orderBy('created_at', 'desc')
+    ->take(5) 
+    ->get();
+
+return view('chat.index', compact('bots', 'latestMessages'));
+}
 
     public function show(Bot $bot) {
         $messages = Message::where('bot_id', $bot->id)->orderBy('created_at', 'asc')->get();
